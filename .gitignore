@@ -1,0 +1,96 @@
+# =========================
+# General
+# =========================
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments / tools
+.venv/
+venv/
+ENV/
+.env
+.env.*
+*.env
+.vscode/
+
+# Build tools (keep dist/ because you plan to publish EXEs)
+build/
+*.spec
+
+# Node/tooling (just in case)
+node_modules/
+
+# =========================
+# Potentially sensitive (personal data)
+# =========================
+# Project snapshots that may contain datasets, comments, answers, etc.
+*.scproject
+
+# Raw/processed datasets
+# Keep demo data explicitly included
+*.csv
+!demodata.csv
+*.tsv
+*.csv.gz
+*.parquet
+*.xlsx
+*.xls
+*.ods
+
+# Reports/exports that may embed student info
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.rtf
+
+# Common image formats potentially used for answer sheets/scans
+# (Limit to typical output folders to avoid ignoring source assets like icons)
+answers/**
+answer_sheets/**
+AnswerSheets/**
+exports/**
+export/**
+reports/**
+report/**
+output/**
+outputs/**
+private/**
+data/**
+
+# Local databases that may contain personal data
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# Keep explicitly (do NOT ignore)
+# =========================
+!score-scope.ico
+!uv.lock
+!pyproject.toml
+!README.md
+!app.py
+!controllers/**
+!models/**
+!ui/**
+!utils/**
