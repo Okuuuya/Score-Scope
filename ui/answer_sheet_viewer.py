@@ -5,6 +5,12 @@ class AnswerSheetViewer(ctk.CTkToplevel):
     def __init__(self, master, controller):
         super().__init__(master)
         self.title("Answer Sheet Viewer")
+        # apply icon
+        try:
+            from utils.window_icon import apply_app_icon
+            apply_app_icon(self)
+        except Exception:
+            pass
         try:
             self.lift(); self.attributes('-topmost', True); self.focus_force()
         except Exception:

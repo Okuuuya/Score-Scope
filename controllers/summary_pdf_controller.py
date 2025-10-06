@@ -90,7 +90,7 @@ class SummaryPdfController:
         # Prepare payloads
         stacked = PlotDataService.prepare_stacked(full_df, stu_df, stack_by, value_mode)
         perprob = PlotDataService.prepare_per_problem(stu_df, color_by)
-        heat = PlotDataService.prepare_heatmap_zscore(full_df, only_student=name)
+    # Heatmap will be generated using ALL students, labeling only the target student's name on Y-axis
 
         safe = self._safe_filename(name)
         out_path = os.path.join(proj, f"{safe}_Summary.pdf")
@@ -164,18 +164,31 @@ class SummaryPdfController:
                     fig_err.text(0.5, 0.5, f"Failed to render per-problem page:\n{e}", ha='center', va='center')
                     pdf.savefig(fig_err); plt.close(fig_err)
 
-                # Page: Heatmap (student only)
+                # Page: Heatmap (All rows, only target student's name labeled)
                 try:
                     fig3 = plt.figure(figsize=(11.7, 8.3), dpi=150)
                     fig3.suptitle(f"Z-score Heatmap: {name}")
                     ax3 = fig3.add_subplot(111)
-                    mat = heat['matrix']
-                    cols = heat['col_labels']
-                    cmap_hm = heat['cmap']
-                    vmin = heat['vmin']; vmax = heat['vmax']
+                    # Build ALL-students heatmap but label only the selected student's row on Y-axis
+                    heat_all = PlotDataService.prepare_heatmap_zscore(full_df, only_student=None)
+                    mat = heat_all['matrix']
+                    cols = heat_all['col_labels']
+                    rows = heat_all['row_labels']
+                    cmap_hm = heat_all['cmap']
+                    vmin = heat_all['vmin']; vmax = heat_all['vmax']
                     norm = TwoSlopeNorm(vmin=vmin, vcenter=0.0, vmax=vmax)
                     im = ax3.imshow(mat, aspect='auto', cmap=cmap_hm, norm=norm, interpolation='nearest')
-                    ax3.set_yticks([0]); ax3.set_yticklabels([name])
+                    # Y ticks: only the target student's name, others blank
+                    nrows = mat.shape[0]
+                    ax3.set_yticks(range(nrows))
+                    try:
+                        idx = rows.index(name)
+                    except ValueError:
+                        idx = None
+                    ylabels = [''] * nrows
+                    if idx is not None:
+                        ylabels[idx] = name
+                    ax3.set_yticklabels(ylabels)
                     ax3.set_xticks(range(len(cols))); ax3.set_xticklabels(cols, rotation=90)
                     for sp in ['top','right']: ax3.spines[sp].set_visible(False)
                     cbar = fig3.colorbar(im, ax=ax3, fraction=0.035, pad=0.02)

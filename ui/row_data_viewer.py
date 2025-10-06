@@ -1,5 +1,7 @@
 import customtkinter as ctk
 from tkinter import ttk
+import tkinter as tk
+
 from typing import List
 
 
@@ -9,6 +11,12 @@ class RowDataViewer(ctk.CTkToplevel):
     def __init__(self, master, dataset, controller):
         super().__init__(master)
         self.title("Row Data Viewer")
+        # apply icon
+        try:
+            from utils.window_icon import apply_app_icon
+            apply_app_icon(self)
+        except Exception:
+            pass
         # Ensure on top
         try:
             self.lift()
@@ -76,11 +84,15 @@ class RowDataViewer(ctk.CTkToplevel):
         if col_name == 'ProblemLabel':
             return  # non-editable
         # Get current value and bbox
-        x, y, w, h = self.tree.bbox(row_id, col_id)
+        # Use bbox with the actual column name for accurate geometry
+        x, y, w, h = self.tree.bbox(row_id, col_name)
+        if x is None:
+            return
         old = self.tree.set(row_id, col_name)
-        entry = ctk.CTkEntry(self.tree, width=w, height=h)
+        # Use standard tkinter Entry to match Treeview row height precisely
+        entry = tk.Entry(self.tree)
         entry.insert(0, str(old))
-        entry.place(x=x, y=y)
+        entry.place(x=x, y=y, width=w, height=h)
 
         def commit(event=None):
             try:

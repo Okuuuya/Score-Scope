@@ -2,13 +2,19 @@ import customtkinter as ctk
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from models.plot_data_service import PlotDataService
-from matplotlib.colors import TwoSlopeNorm
+from matplotlib.colors import TwoSlopeNorm, LinearSegmentedColormap
 
 
 class HeatmapViewer(ctk.CTkToplevel):
     def __init__(self, master, full_df):
         super().__init__(master)
         self.title("Heatmap (Z-score per problem)")
+        # apply icon
+        try:
+            from utils.window_icon import apply_app_icon
+            apply_app_icon(self)
+        except Exception:
+            pass
         try:
             self.lift(); self.attributes('-topmost', True); self.focus_force()
         except Exception:
@@ -52,7 +58,8 @@ class HeatmapViewer(ctk.CTkToplevel):
         mat = payload['matrix']
         rows = payload['row_labels']
         cols = payload['col_labels']
-        cmap = payload['cmap']
+        # Custom diverging colormap: low=navy, mid=white, high=firebrick3(#CD2626)
+        cmap = LinearSegmentedColormap.from_list('navy_firebrick3', ['navy', '#f2f2f2', '#CD2626'])
         vmin = payload['vmin']
         vmax = payload['vmax']
         # Display heatmap with square cells, no edges; ensure white at z=0 via centered norm

@@ -1,8 +1,7 @@
 import customtkinter as ctk
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
+
 from utils.tooltip import Tooltip
 from models.plot_data_service import PlotDataService
 
@@ -37,26 +36,56 @@ class PlotPanel(ctk.CTkFrame):
     def _build_ui(self):
         top = ctk.CTkFrame(self)
         top.pack(fill='x')
+        # Small font and compact controls
+        small_font = ctk.CTkFont(size=12)
         # Squared controls
-        self.mode_option = ctk.CTkOptionMenu(top, values=['problems', 'class_stacked'],
-                                             command=self._on_mode_change, corner_radius=0)
+        self.mode_option = ctk.CTkOptionMenu(
+            top,
+            values=['problems', 'class_stacked'],
+            command=self._on_mode_change,
+            corner_radius=0,
+            font=small_font,
+            width=100,
+            height=28,
+        )
         self.mode_option.set(self.mode)
-        self.mode_option.pack(side='left', padx=6, pady=6)
+        self.mode_option.pack(side='left', padx=4, pady=4)
 
-        self.color_option = ctk.CTkOptionMenu(top, values=['difficulty', 'problem_type', 'field'],
-                                              command=self._on_color_change, corner_radius=0)
+        self.color_option = ctk.CTkOptionMenu(
+            top,
+            values=['difficulty', 'problem_type', 'field'],
+            command=self._on_color_change,
+            corner_radius=0,
+            font=small_font,
+            width=100,
+            height=28,
+        )
         self.color_option.set(self.color_by)
-        self.color_option.pack(side='left', padx=6, pady=6)
+        self.color_option.pack(side='left', padx=4, pady=4)
 
-        self.stack_option = ctk.CTkOptionMenu(top, values=['difficulty', 'problem_type', 'field'],
-                                              command=self._on_stack_change, corner_radius=0)
+        self.stack_option = ctk.CTkOptionMenu(
+            top,
+            values=['difficulty', 'problem_type', 'field'],
+            command=self._on_stack_change,
+            corner_radius=0,
+            font=small_font,
+            width=100,
+            height=28,
+        )
         self.stack_option.set(self.stack_by)
-        self.stack_option.pack(side='left', padx=6, pady=6)
+        self.stack_option.pack(side='left', padx=4, pady=4)
 
-        self.value_option = ctk.CTkOptionMenu(top, values=['total', 'percent(100=Max)'],
-                                              command=self._on_value_change, corner_radius=0)
+        self.value_option = ctk.CTkOptionMenu(
+            top,
+            values=['total', 'percent(100=Max)'],
+            command=self._on_value_change,
+            corner_radius=0,
+            font=small_font,
+            width=100,
+            height=28,
+        )
         self.value_option.set('total')
-        self.value_option.pack(side='left', padx=6, pady=6)
+        self.value_option.pack(side='left', padx=4, pady=4)
 
         # Show Heatmap button
         def open_heatmap():
@@ -64,11 +93,16 @@ class PlotPanel(ctk.CTkFrame):
             if self.full_df is None or len(getattr(self.full_df, 'columns', [])) == 0:
                 dlg = ctk.CTkToplevel(self)
                 dlg.title('Info'); ctk.CTkLabel(dlg, text='Please import data first.').pack(padx=16, pady=16)
+                try:
+                    from utils.window_icon import apply_app_icon
+                    apply_app_icon(dlg)
+                except Exception:
+                    pass
                 ctk.CTkButton(dlg, text='OK', command=dlg.destroy, corner_radius=0).pack(pady=8)
                 return
             HeatmapViewer(self, self.full_df)
-        heatmap_btn = ctk.CTkButton(top, text='Show Heatmap', corner_radius=0, command=open_heatmap)
-        heatmap_btn.pack(side='right', padx=6, pady=6)
+        heatmap_btn = ctk.CTkButton(top, text='Show Heatmap', corner_radius=0, command=open_heatmap, width=130, height=28, font=small_font)
+        heatmap_btn.pack(side='right', padx=4, pady=4)
 
         # Figure
         self.figure = plt.Figure(figsize=(7.5, 4.0))

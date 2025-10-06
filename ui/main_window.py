@@ -1,18 +1,20 @@
 import customtkinter as ctk
+
 from ui.student_table import StudentTable
 from ui.plot_panel import PlotPanel
 from ui.row_data_viewer import RowDataViewer
-from controllers.row_data_controller import RowDataController
 from ui.comment_maker import CommentMaker
-from models.comment_store import CommentStore
-from controllers.comment_controller import CommentController
-from models.answer_sheet_store import AnswerSheetStore
-from controllers.answer_sheet_controller import AnswerSheetController
 from ui.answer_sheet_saver import AnswerSheetSaver
 from ui.answer_sheet_viewer import AnswerSheetViewer
-from controllers.summary_pdf_controller import SummaryPdfController
 from ui.summary_pdf_saver import SummaryPdfSaver
+from controllers.row_data_controller import RowDataController
+from controllers.comment_controller import CommentController
+from controllers.answer_sheet_controller import AnswerSheetController
+from controllers.summary_pdf_controller import SummaryPdfController
 from controllers.project_controller import ProjectController
+from models.answer_sheet_store import AnswerSheetStore
+from models.comment_store import CommentStore
+
 
 class MainWindow(ctk.CTkFrame):
     """Main window layout: menu, splitter, status bar."""
@@ -40,31 +42,67 @@ class MainWindow(ctk.CTkFrame):
         # Menu
         menubar = ctk.CTkFrame(self)
         menubar.pack(fill="x")
+        # Small UI font for buttons
+        small_font = ctk.CTkFont(size=12)
         # Save Summary PDF button (far left)
-        save_summary_btn = ctk.CTkButton(menubar, text="Save Summary PDF", corner_radius=0, command=self.on_save_summary_pdf)
-        proj_btn = ctk.CTkButton(menubar, text="Project Directry", corner_radius=0, command=self.open_project_directory_dialog)
-        import_btn = ctk.CTkButton(menubar, text="Import CSV", command=self.file_controller.import_csv, corner_radius=0)
-        row_view_btn = ctk.CTkButton(menubar, text="Row Data Viewer", corner_radius=0, command=self.open_row_data_viewer)
-        comment_btn = ctk.CTkButton(menubar, text="Comment Maker", corner_radius=0, command=self.open_comment_maker)
-        saver_btn = ctk.CTkButton(menubar, text="Answer Sheet Saver", corner_radius=0, command=self.open_answer_sheet_saver)
-        viewer_btn = ctk.CTkButton(menubar, text="Answer Sheet Viewer", corner_radius=0, command=self.open_answer_sheet_viewer)
-        save_summary_btn.pack(side="left", padx=8, pady=4)
-        proj_btn.pack(side="left", padx=8, pady=4)
+        save_summary_btn = ctk.CTkButton(
+            menubar, text="Save Summary PDF", corner_radius=0,
+            command=self.on_save_summary_pdf, width=100, height=28, font=small_font
+        )
+        proj_btn = ctk.CTkButton(
+            menubar, text="Project Directory", corner_radius=0,
+            command=self.open_project_directory_dialog, width=120, height=28, font=small_font
+        )
+        import_btn = ctk.CTkButton(
+            menubar, text="Import CSV", command=self.file_controller.import_csv,
+            corner_radius=0, width=120, height=28, font=small_font
+        )
+        row_view_btn = ctk.CTkButton(
+            menubar, text="Row Data Viewer", corner_radius=0,
+            command=self.open_row_data_viewer, width=120, height=28, font=small_font
+        )
+        comment_btn = ctk.CTkButton(
+            menubar, text="Comment Maker", corner_radius=0,
+            command=self.open_comment_maker, width=120, height=28, font=small_font
+        )
+        saver_btn = ctk.CTkButton(
+            menubar, text="Answer Sheet Saver", corner_radius=0,
+            command=self.open_answer_sheet_saver, width=120, height=28, font=small_font
+        )
+        viewer_btn = ctk.CTkButton(
+            menubar, text="Answer Sheet Viewer", corner_radius=0,
+            command=self.open_answer_sheet_viewer, width=120, height=28, font=small_font
+        )
+        save_summary_btn.pack(side="left", padx=4, pady=3)
+        proj_btn.pack(side="left", padx=4, pady=3)
         # Project Save/Open
-        ctk.CTkButton(menubar, text="Save Project", corner_radius=0, command=self._project_ctrl.save_project).pack(side="left", padx=8, pady=4)
-        ctk.CTkButton(menubar, text="Open Project", corner_radius=0, command=self._project_ctrl.open_project).pack(side="left", padx=8, pady=4)
-        import_btn.pack(side="left", padx=8, pady=4)
-        row_view_btn.pack(side="left", padx=8, pady=4)
-        comment_btn.pack(side="left", padx=8, pady=4)
-        saver_btn.pack(side="left", padx=8, pady=4)
-        viewer_btn.pack(side="left", padx=8, pady=4)
-        # Splitter
+        ctk.CTkButton(
+            menubar, text="Save Project", corner_radius=0,
+            command=self._project_ctrl.save_project, width=120, height=28, font=small_font
+        ).pack(side="left", padx=4, pady=3)
+        ctk.CTkButton(
+            menubar, text="Open Project", corner_radius=0,
+            command=self._project_ctrl.open_project, width=120, height=28, font=small_font
+        ).pack(side="left", padx=4, pady=3)
+        import_btn.pack(side="left", padx=4, pady=3)
+        row_view_btn.pack(side="left", padx=4, pady=3)
+        comment_btn.pack(side="left", padx=4, pady=3)
+        saver_btn.pack(side="left", padx=4, pady=3)
+        viewer_btn.pack(side="left", padx=4, pady=3)
+
+        # Splitter area: enforce 1:1 horizontal ratio between table and figure
         splitter = ctk.CTkFrame(self)
         splitter.pack(fill="both", expand=True)
+        splitter.grid_rowconfigure(0, weight=1)
+        splitter.grid_columnconfigure(0, weight=1, uniform="split")
+        splitter.grid_columnconfigure(1, weight=1, uniform="split")
+
         self.student_table = StudentTable(splitter, self.dataset, self.on_student_selected)
-        self.student_table.pack(side="left", fill="y", padx=8, pady=8)
+        self.student_table.grid(row=0, column=0, sticky="nsew", padx=6, pady=8)
+
         self.plot_panel = PlotPanel(splitter)
-        self.plot_panel.pack(side="left", fill="both", expand=True, padx=8, pady=8)
+        self.plot_panel.grid(row=0, column=1, sticky="nsew", padx=6, pady=8)
+
         # Status bar
         self.status = ctk.CTkLabel(self, text="No file loaded.")
         self.status.pack(fill="x", side="bottom")
@@ -102,6 +140,12 @@ class MainWindow(ctk.CTkFrame):
             # No data yet; prompt to import
             top = ctk.CTkToplevel(self)
             top.title("Info")
+            # apply icon
+            try:
+                from utils.window_icon import apply_app_icon
+                apply_app_icon(top)
+            except Exception:
+                pass
             ctk.CTkLabel(top, text="Please import a CSV first.").pack(padx=16, pady=16)
             ctk.CTkButton(top, text="OK", command=top.destroy, corner_radius=0).pack(pady=8)
             return

@@ -1,10 +1,8 @@
-
-
-import pandas as pd
 from typing import Optional, Dict, Any
-import numpy as np
-from matplotlib.colors import LinearSegmentedColormap
 
+from matplotlib.colors import LinearSegmentedColormap
+import numpy as np
+import pandas as pd
 
 class PlotDataService:
     """Prepares data payloads for PlotPanel to render charts.
@@ -132,14 +130,14 @@ class PlotDataService:
     # ---- Heatmap (Z-score per problem) ----
     @staticmethod
     def _diverging_cmap_firebrick_white_navy(n_colors: int = 256) -> LinearSegmentedColormap:
-        """Create a diverging colormap Firebrick3 -> White -> Navy with exact white at center.
+        """Create a diverging colormap Navy -> White -> Firebrick3 with exact white at center.
 
         Using a three-stop segmented colormap guarantees that norm(vcenter=0) maps to pure white.
         """
         firebrick3 = (205/255.0, 38/255.0, 38/255.0)
         white = (1.0, 1.0, 1.0)
         navy = (0.0, 0.0, 128/255.0)
-        return LinearSegmentedColormap.from_list('firebrick_white_navy', [firebrick3, white, navy], N=n_colors)
+        return LinearSegmentedColormap.from_list('navy_white_firebrick', [navy, white, firebrick3], N=n_colors)
 
     @staticmethod
     def prepare_heatmap_zscore(full_df: pd.DataFrame, only_student: Optional[str] = None) -> Dict[str, Any]:

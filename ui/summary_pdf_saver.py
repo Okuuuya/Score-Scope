@@ -6,6 +6,12 @@ class SummaryPdfSaver(ctk.CTkToplevel):
     def __init__(self, master, summary_ctrl, plot_panel, dataset):
         super().__init__(master)
         self.title("Save Summary PDF")
+        # apply icon
+        try:
+            from utils.window_icon import apply_app_icon
+            apply_app_icon(self)
+        except Exception:
+            pass
         try:
             self.lift(); self.attributes('-topmost', True); self.focus_force()
         except Exception:

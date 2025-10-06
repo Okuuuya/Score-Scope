@@ -1,12 +1,15 @@
+import sys
+import os
+
 import customtkinter as ctk
+
 from models.grade_dataset import GradeDataset
 from controllers.file_controller import FileController
 from controllers.plot_controller import PlotController
 from ui.main_window import MainWindow
-import sys
-import os
 
-ctk.set_appearance_mode("System")
+
+ctk.set_appearance_mode("light")  # Modes: "System" (standard), "Dark", "Light"
 ctk.set_default_color_theme("blue")
 
 def main():
@@ -34,7 +37,7 @@ def main():
         icon_candidates = [
             _resource_path('score-scope.ico'),
             # Fallback: absolute path provided by the user in this repo (development machine)
-            r"score-scope.ico",
+            r"../score-scope.ico",
         ]
         for _icon in icon_candidates:
             if _icon and os.path.exists(_icon):

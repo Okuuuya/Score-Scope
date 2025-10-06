@@ -1,5 +1,6 @@
-import pandas as pd
 from typing import Optional, List
+
+import pandas as pd
 
 REQUIRED_COLUMNS = [
     "StudentID", "Name", "ProblemID", "ProblemLabel", "MaxScore", "Score"
